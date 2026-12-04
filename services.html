@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services | Armitage Landscapes Sheffield</title>
-  <meta name="description" content="Fencing, lawn care, new turf, block paving, patios, garden design, and commercial property maintenance in Sheffield.">
+  <meta name="description" content="Fencing, lawn care, new turf, block paving, patios, garden design, joinery, decking, doors, floors, taps and interior fittings, decorating, CCTV, Q-SYS smart home and home cinema, and commercial property maintenance in Sheffield.">
   <style>
     :root {
       --orange: #fa9b22;
@@ -54,6 +54,22 @@
       width: 90%;
       max-width: var(--max);
       margin: 0 auto;
+    }
+
+    /* Optional subtle repeating pattern overlay for image frames */
+    .pattern-overlay {
+      position: relative;
+    }
+
+    .pattern-overlay::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("images/pattern-tile.png");
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      opacity: 0.12;
+      pointer-events: none;
     }
 
     /* Top Bar */
@@ -192,10 +208,18 @@
       align-items: center;
     }
 
+    .service-photo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     .service-photo img {
       width: 100%;
-      height: 380px;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
+      object-position: center;
       border-radius: var(--radius);
     }
 
@@ -246,8 +270,14 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      justify-content: center;
       gap: 2rem;
+    }
+
+    .grid-single {
+      display: flex;
+      justify-content: center;
     }
 
     .extra-card {
@@ -257,10 +287,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      width: 100%;
+      max-width: 380px;
     }
 
     .extra-photo {
-      height: 240px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       overflow: hidden;
       background: #e9eded;
     }
@@ -268,7 +301,9 @@
     .extra-photo img {
       width: 100%;
       height: 100%;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
+      object-position: center;
     }
 
     .extra-body {
@@ -276,6 +311,14 @@
       display: flex;
       flex-direction: column;
       flex-grow: 1;
+    }
+
+    .card-design .extra-body {
+      justify-content: flex-end;
+    }
+
+    .card-design .extra-body p {
+      flex-grow: 0;
     }
 
     .extra-body h3 {
@@ -407,6 +450,10 @@
     }
 
     @media (max-width: 860px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 380px);
+      }
+
       .split,
       .footer-grid {
         grid-template-columns: 1fr;
@@ -470,9 +517,9 @@
     <section class="page-hero">
       <div class="container">
         <div class="page-hero-content">
-          <span class="eyebrow">Sheffield Landscaping</span>
+          <span class="eyebrow">Sheffield Landscaping &amp; Property Work</span>
           <h1>Our Services</h1>
-          <p>From fencing and lawn care to block paving, garden design, and commercial property maintenance—we support projects big and small across Sheffield.</p>
+          <p>From fencing, lawn care, and block paving to joinery, decking, doors, floors, taps and interior fittings, decorating, CCTV, Q-SYS smart home and home cinema, and commercial property maintenance across Sheffield.</p>
         </div>
       </div>
     </section>
@@ -534,10 +581,130 @@
       </div>
     </section>
 
-    <section class="bg-soft">
+    <section id="joinery-decking" class="bg-soft">
       <div class="container">
         <div class="grid-2">
           <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/service-joinary.webp" alt="Joinery and bespoke woodwork in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Bespoke Woodwork</span>
+              <h3>Joinery</h3>
+              <p>Tailored interior and exterior joinery crafted for a neat fit, solid construction, and practical everyday use.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+
+          <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/service-decking.jpg" alt="Timber decking installation in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Outdoor Living</span>
+              <h3>Decking</h3>
+              <p>Sturdy garden decking built to handle Sheffield weather while creating a welcoming space to relax and entertain.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="doors-floors">
+      <div class="container">
+        <div class="grid-2">
+          <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/service-doors.webp" alt="Internal and external door fitting in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Frames &amp; Hardware</span>
+              <h3>Doors</h3>
+              <p>Supply and fitting of internal and external doors hung cleanly with dependable hinges, latches, and locks.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+
+          <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/service-floors.jpg" alt="Flooring installation in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Clean Finishes</span>
+              <h3>Floors</h3>
+              <p>Hard flooring, laminate, and wood finishes laid level and finished neatly around edges and doorways.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="taps-decorating" class="bg-soft">
+      <div class="container">
+        <div class="grid-2">
+          <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/taps.jpg" alt="Taps and interior fittings installation in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Interior Fittings</span>
+              <h3>Taps &amp; Interior Fixtures</h3>
+              <p>Kitchen and bathroom tap fitting, sinks, handles, and everyday interior hardware installed cleanly and tested for smooth operation.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+
+          <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/service-decorating.jpg" alt="Interior painting and decorating in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Walls &amp; Finishes</span>
+              <h3>Decorating</h3>
+              <p>Thorough surface preparation, painting, and decorating for crisp lines and a fresh, well-kept finish.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="qsys-cctv">
+      <div class="container">
+        <div class="grid-2">
+          <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/cinema.jpg" alt="Q-SYS smart home and home cinema setup in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Smart Home &amp; Cinema</span>
+              <h3>Q-SYS Smart Home</h3>
+              <p>Q-SYS smart home control, multi-zone audio, and home cinema integration built for seamless entertainment and everyday ease.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+
+          <article class="extra-card">
+            <div class="extra-photo">
+              <img src="images/cctv.jpg" alt="CCTV security camera installation in Sheffield" loading="lazy">
+            </div>
+            <div class="extra-body">
+              <span class="eyebrow">Property Security</span>
+              <h3>CCTV</h3>
+              <p>Camera placement, cabling, and setup covering entrances, driveways, and key property angles for clear round-the-clock monitoring.</p>
+              <a href="contact.html" class="btn btn-dark">Contact Us</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-maintenance" class="bg-soft">
+      <div class="container">
+        <div class="grid-2">
+          <article class="extra-card card-design">
             <div class="extra-photo">
               <img src="images/service-design.jpg" alt="Garden design and tailored outdoor spaces in Sheffield" loading="lazy">
             </div>
@@ -551,7 +718,7 @@
 
           <article class="extra-card">
             <div class="extra-photo">
-              <img src="images/service-commercial.jpeg" alt="Commercial property grounds maintenance in Sheffield" loading="lazy">
+              <img src="images/service-commercial.jpg" alt="Commercial property grounds maintenance in Sheffield" loading="lazy">
             </div>
             <div class="extra-body">
               <span class="eyebrow">Commercial Contracts</span>
@@ -582,7 +749,7 @@
       <div class="footer-grid">
         <div>
           <h4>Armitage Landscapes</h4>
-          <p style="max-width: 340px;">Family-run landscaping company in Sheffield, UK. Everything grows with love.</p>
+          <p style="max-width: 340px;">Family-run landscaping and property maintenance company in Sheffield, UK. Everything grows with love.</p>
         </div>
         <div>
           <h4>Contact</h4>
@@ -602,3 +769,4 @@
 
 </body>
 </html>
+```[cite: 1]
