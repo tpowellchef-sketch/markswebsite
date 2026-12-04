@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Armitage Landscapes Sheffield</title>
+  <meta name="description" content="Contact Armitage Landscapes in Sheffield for a free landscaping quote or save 10% online on Winter Garden Tidy-Ups from £99.">
+  <link rel="preload" as="image" href="images/hero-contact.avif" type="image/avif">
+  <style>
+    :root {
+      --orange: #fa9b22;
+      --orange-hover: #e48712;
+      --teal: #248886;
+      --teal-soft: rgba(36, 136, 134, 0.12);
+      --black: #0e1010;
+      --charcoal: #171b1b;
+      --white: #ffffff;
+      --off-white: #f6f7f7;
+      --text: #141717;
+      --muted: #5a6363;
+      --border: #e3e7e7;
+      --max: 1200px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--black);
+      color: #c8d0d0;
+      font-size: 0.82rem;
+      padding: 0.6rem 0;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-bar strong {
+      color: var(--white);
+    }
+
+    .top-bar a:hover {
+      color: var(--orange);
+    }
+
+    /* Uniform Navigation */
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 86px;
+    }
+
+    .logo img {
+      height: 62px;
+      width: auto;
+      max-width: 230px;
+      object-fit: contain;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 2.25rem;
+    }
+
+    nav a {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+      transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--teal);
+      transform: scale(1.06);
+      text-shadow: 0 0 12px rgba(36, 136, 134, 0.45), 0 0 22px rgba(250, 155, 34, 0.25);
+      background: rgba(36, 136, 134, 0.08);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      cursor: pointer;
+      color: var(--black);
+    }
+
+    /* Sub-page Hero */
+    .page-hero {
+      min-height: 48vh;
+      display: flex;
+      align-items: center;
+      background-color: var(--black);
+      background-image:
+        linear-gradient(95deg, rgba(14, 16, 16, 0.88) 0%, rgba(14, 16, 16, 0.65) 55%, rgba(14, 16, 16, 0.35) 100%),
+        url('images/hero-contact.avif');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: var(--white);
+      padding: 4.5rem 0;
+    }
+
+    .page-hero-content {
+      max-width: 640px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 0.65rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.85rem;
+    }
+
+    .page-hero p {
+      color: #d4dddd;
+      font-size: 1.05rem;
+    }
+
+    /* Contact Section */
+    section {
+      padding: 5.5rem 0;
+    }
+
+    .bg-soft {
+      background: var(--off-white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+    }
+
+    .panel h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+
+    .panel-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      color: var(--black);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--off-white);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: var(--white);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .check-row input {
+      width: auto;
+      margin-top: 0.25rem;
+      accent-color: var(--orange);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--orange);
+      color: var(--black);
+      padding: 0.85rem 1.65rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--orange-hover);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 18px rgba(250, 155, 34, 0.45);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: var(--teal-soft);
+      color: var(--black);
+      border-left: 4px solid var(--teal);
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(250, 155, 34, 0.14);
+      color: var(--black);
+      border-left: 4px solid var(--orange);
+    }
+
+    .detail-item {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .detail-item span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+
+    .sale-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 8px;
+      background: var(--off-white);
+      border-left: 4px solid var(--orange);
+    }
+
+    .sale-box strong {
+      display: block;
+      color: var(--black);
+      margin-bottom: 0.25rem;
+    }
+
+    .sale-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #080909;
+      color: #9ba5a5;
+      padding: 3.5rem 0 2rem;
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer h4 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 0.65rem;
+    }
+
+    footer a:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 86px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid var(--border);
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span><strong>Sheffield, UK</strong> &bull; Everything Grows With Love</span>
+      <div>
+        <a href="tel:+447434410864">+44 7434 410864</a> &nbsp;&bull;&nbsp;
+        <a href="mailto:marklarmitage75@gmail.com">marklarmitage75@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo" aria-label="Armitage Landscapes">
+        <img src="images/logo.avif" alt="Armitage Landscapes">
+      </a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav-list').classList.toggle('open')">☰</button>
+      <nav>
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-content">
+          <span class="eyebrow">Contact Us</span>
+          <h1>Get in Touch</h1>
+          <p>Request a free landscaping quote in Sheffield or book online to save 10% on our Winter Garden Tidy-Ups starting from £99.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-soft">
+      <div class="container contact-grid">
+
+        <div class="panel">
+          <span class="eyebrow">Free Quote</span>
+          <h2>Tell Us About Your Project</h2>
+          <p class="panel-sub">Send your details below or call Mark directly on 07434 410864.</p>
+
+          <form id="quote-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+            <input type="hidden" name="subject" value="New Quote Request — Armitage Landscapes">
+            <input type="hidden" name="from_name" value="Armitage Landscapes Website">
+
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email">
+            </div>
+
+            <div class="field">
+              <label for="postcode">Postcode / Sheffield Area</label>
+              <input type="text" id="postcode" name="postcode" placeholder="e.g. S10, S8, Sheffield">
+            </div>
+
+            <div class="field">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service">
+                <option value="Winter Garden Tidy-Up (From £99)">Winter Garden Tidy-Up (From £99)</option>
+                <option value="Fencing">Fencing</option>
+                <option value="Lawn Care &amp; New Turf">Lawn Care &amp; New Turf</option>
+                <option value="Artificial Grass / AstroTurf">Artificial Grass / AstroTurf</option>
+                <option value="Block Paving &amp; Patios">Block Paving &amp; Patios</option>
+                <option value="Garden Design">Garden Design</option>
+                <option value="Property Maintenance">Property Maintenance</option>
+              </select>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="sale" name="winter_sale" value="10% Online Discount">
+              <label for="sale">Claim <strong>10% off</strong> online booking (Annual Winter Sale)</label>
+            </div>
+
+            <div class="field">
+              <label for="details">Project Details</label>
+              <textarea id="details" name="details" rows="4" placeholder="Tell Mark what you need done, rough sizes, or any questions..."></textarea>
+            </div>
+
+            <button type="submit" id="quote-submit" class="btn" style="width: 100%;">Send Message</button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="panel">
+          <span class="eyebrow">Direct Contact</span>
+          <h2>Armitage Landscapes</h2>
+
+          <div class="detail-item">
+            <span>Phone</span>
+            <a href="tel:+447434410864" style="font-weight: 700; font-size: 1.05rem;">07434 410864</a>
+          </div>
+
+          <div class="detail-item">
+            <span>Email</span>
+            <a href="mailto:marklarmitage75@gmail.com" style="font-weight: 700;">marklarmitage75@gmail.com</a>
+          </div>
+
+          <div class="detail-item">
+            <span>Area Covered</span>
+            <strong>Sheffield, UK</strong>
+          </div>
+
+          <div class="sale-box">
+            <strong>Annual Winter Sale</strong>
+            <p>Winter garden tidy-ups starting from <strong>£99</strong> — save <strong>10%</strong> when you book online.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Armitage Landscapes</h4>
+          <p style="max-width: 340px;">Family-run landscaping company in Sheffield, UK. Everything grows with love.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+447434410864">07434 410864</a></li>
+            <li><a href="mailto:marklarmitage75@gmail.com">marklarmitage75@gmail.com</a></li>
+            <li>Sheffield, UK</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Armitage Landscapes. All rights reserved.</span>
+        <span>Sheffield, South Yorkshire</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const quoteForm = document.getElementById('quote-form');
+    const submitBtn = document.getElementById('quote-submit');
+    const statusBox = document.getElementById('form-status');
+
+    quoteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusBox.className = 'form-status';
+      statusBox.style.display = 'none';
+
+      const formData = new FormData(quoteForm);
+      if (!formData.get('winter_sale')) {
+        formData.set('winter_sale', 'Not selected');
+      }
+
+      try {
+        const res = await fetch(quoteForm.action, {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          statusBox.className = 'form-status success';
+          statusBox.textContent = 'Thanks — your quote request has been sent to Mark. For urgent jobs, call 07434 410864.';
+          quoteForm.reset();
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (err) {
+        statusBox.className = 'form-status error';
+        statusBox.innerHTML = 'Couldn’t send automatically — please call Mark on <a href="tel:+447434410864" style="text-decoration:underline;">07434 410864</a> or email <a href="mailto:marklarmitage75@gmail.com" style="text-decoration:underline;">marklarmitage75@gmail.com</a>.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+  </script>
+
+</body>
+</html>

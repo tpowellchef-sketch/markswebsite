@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armitage Landscapes Sheffield | Everything Grows With Love</title>
+  <meta name="description" content="Family-run landscaping business in Sheffield. Winter garden tidy-ups from £99, save 10% online. Free quotes.">
+  <style>
+    :root {
+      --orange: #fa9b22;
+      --orange-hover: #e48712;
+      --teal: #248886;
+      --black: #0e1010;
+      --charcoal: #171b1b;
+      --white: #ffffff;
+      --text: #141717;
+      --border: #e3e7e7;
+      --max: 1200px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--black);
+      color: #c8d0d0;
+      font-size: 0.82rem;
+      padding: 0.6rem 0;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-bar strong {
+      color: var(--white);
+    }
+
+    .top-bar a:hover {
+      color: var(--orange);
+    }
+
+    /* Uniform Navigation */
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 86px;
+    }
+
+    .logo img {
+      height: 62px;
+      width: auto;
+      max-width: 230px;
+      object-fit: contain;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 2.25rem;
+    }
+
+    nav a {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+      transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--teal);
+      transform: scale(1.06);
+      text-shadow: 0 0 12px rgba(36, 136, 134, 0.45), 0 0 22px rgba(250, 155, 34, 0.25);
+      background: rgba(36, 136, 134, 0.08);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      cursor: pointer;
+      color: var(--black);
+    }
+
+    /* Landing Hero */
+    .hero {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(95deg, rgba(14, 16, 16, 0.88) 0%, rgba(14, 16, 16, 0.62) 55%, rgba(14, 16, 16, 0.35) 100%),
+        url('images/hero-gardern.webp') center/cover no-repeat;
+      color: var(--white);
+      padding: 6rem 0;
+    }
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: #d8e0e0;
+      margin-bottom: 2.25rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--orange);
+      color: var(--black);
+      padding: 0.85rem 1.65rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 18px rgba(250, 155, 34, 0.45);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+    }
+
+    .btn-glass:hover {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Winter Offer Bar */
+    .offer-bar {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .offer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .offer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .offer-tag {
+      background: var(--teal);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .offer-copy h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .offer-copy p {
+      font-size: 0.92rem;
+      color: #bcc5c5;
+    }
+
+    .offer-copy span {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      background: #080909;
+      color: #9ba5a5;
+      padding: 3.5rem 0 2rem;
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer h4 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 0.65rem;
+    }
+
+    footer a:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 860px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 86px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid var(--border);
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span><strong>Sheffield, UK</strong> &bull; Everything Grows With Love</span>
+      <div>
+        <a href="tel:+447434410864">+44 7434 410864</a> &nbsp;&bull;&nbsp;
+        <a href="mailto:marklarmitage75@gmail.com">marklarmitage75@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo" aria-label="Armitage Landscapes">
+        <img src="images/logo.avif" alt="Armitage Landscapes">
+      </a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav-list').classList.toggle('open')">☰</button>
+      <nav>
+        <ul id="nav-list">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="pill"><span class="pill-dot"></span> Everything Grows With Love</div>
+          <h1>Expert Landscaping Services in Sheffield</h1>
+          <p>Family-run landscaping across Sheffield—from fencing and lawn care to block paving, artificial grass, garden design, and commercial maintenance.</p>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn">Contact Us</a>
+            <a href="services.html" class="btn btn-glass">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="offer-bar">
+      <div class="container offer-flex">
+        <div class="offer-left">
+          <span class="offer-tag">Annual Winter Sale</span>
+          <div class="offer-copy">
+            <h2>Winter Garden Tidy-Ups From £99</h2>
+            <p>Get your garden in top shape for winter — plus <span>save 10%</span> when you book online.</p>
+          </div>
+        </div>
+        <a href="contact.html" class="btn">Book Now &amp; Save 10%</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Armitage Landscapes</h4>
+          <p style="max-width: 340px;">Family-run landscaping company in Sheffield, UK. Everything grows with love.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+447434410864">07434 410864</a></li>
+            <li><a href="mailto:marklarmitage75@gmail.com">marklarmitage75@gmail.com</a></li>
+            <li>Sheffield, UK</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Armitage Landscapes. All rights reserved.</span>
+        <span>Sheffield, South Yorkshire</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
